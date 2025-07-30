@@ -78,7 +78,7 @@ class OfflineStorageService {
             syncStatus: entry.syncStatus
           });
         } catch (error) {
-          console.error('Failed to decrypt entry:', error);
+          console.error('Failed tHE decryption of entry:', error);
         }
       }
       

@@ -24,22 +24,22 @@ function App() {
   };
 
   const handleLogin = async (e) => {
-    e.preventDefault();
-    
-    try {
-      const result = await encryptionService.initialize(password);
-      
-      if (result.success) {
-        setIsInitialized(true);
-        setShowLogin(false);
-        loadEntries();
-      } else {
-        alert('Failed to initialize encryption: ' + result.error);
-      }
-    } catch (error) {
-      console.error('Failed to initialize app:', error);
-      alert('Failed to initialize encryption');
+  e.preventDefault();
+  const savedSalt = localStorage.getItem('encryptionSalt');
+  const saltBytes = savedSalt ? JSON.parse(savedSalt) : null;
+
+  const result = await encryptionService.initialize(password, saltBytes);
+
+  if (result.success) {
+    if (!savedSalt) {
+      localStorage.setItem('encryptionSalt', JSON.stringify(result.salt));
     }
+    setIsInitialized(true);
+    setShowLogin(false);
+    loadEntries();
+  } else {
+    alert('Failed to initialize encryption: ' + result.error);
+  }
   };
 
   const loadEntries = async () => {
